@@ -969,74 +969,44 @@
       style.textContent = `
         *{box-sizing:border-box}
         html,body{width:100%;height:100%;margin:0;overflow:hidden}
-        body{background:#101016;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px;font-weight:400;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+        body{background:#101016;color:#fff;font:14px/1.35 "Segoe UI",Arial,sans-serif}
         .pip-shell{--cover-color-1:rgba(101,45,166,.62);--cover-color-2:rgba(80,153,197,.56);--cover-color-3:rgba(67,210,212,.52);
-          position:relative;isolation:isolate;width:100%;height:100%;container-type:size;display:grid;
-          grid-template-columns:min(78cqh,42cqw,210px) minmax(0,1fr);gap:clamp(10px,2.4cqw,18px);
-          align-items:center;padding:clamp(10px,3cqw,18px);background:#050509}
-        .pip-shell::before,.pip-shell::after{content:"";position:absolute;inset:-22%;z-index:0;pointer-events:none;
-          background:radial-gradient(ellipse at 18% 28%,var(--cover-color-1),transparent 42%),
-          radial-gradient(ellipse at 78% 24%,var(--cover-color-2),transparent 43%),
-          radial-gradient(ellipse at 55% 82%,var(--cover-color-3),transparent 48%);
-          filter:blur(76px);opacity:.62;animation:pipCoverFlow 19s ease-in-out infinite alternate}
-        .pip-shell::after{filter:blur(110px);opacity:.34;animation-duration:27s;animation-direction:alternate-reverse}
-        .pip-shell>*{position:relative;z-index:1}
-        @keyframes pipCoverFlow{0%{transform:translate3d(-4%,-2%,0) scale(1.05)}50%{transform:translate3d(3%,4%,0) scale(1.18)}100%{transform:translate3d(-2%,3%,0) scale(1.1)}}
-        .pip-cover-wrap{width:100%;aspect-ratio:1;min-width:0;position:relative;overflow:hidden;
-          border-radius:clamp(10px,3cqw,18px);background:linear-gradient(145deg,rgba(101,45,166,.28),rgba(67,210,212,.16));
-          box-shadow:0 12px 35px rgba(0,0,0,.4)}
+          position:relative;isolation:isolate;width:100%;height:100%;display:grid;
+          grid-template-columns:min(38vw,76vh,210px) minmax(0,1fr);align-items:center;
+          gap:12px;padding:12px;overflow:auto;background:#101016}
+        .pip-shell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+          background:radial-gradient(ellipse at 12% 20%,var(--cover-color-1),transparent 65%),radial-gradient(ellipse at 90% 85%,var(--cover-color-3),transparent 65%);opacity:.45}
+        .pip-cover-wrap{width:100%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:12px;
+          background:linear-gradient(145deg,#352354,#17434c);box-shadow:0 6px 20px #0005}
         .pip-cover{width:100%;height:100%;object-fit:cover;display:block}
-        .pip-note{position:absolute;inset:0;display:grid;place-items:center;color:#80d5dc;font-size:clamp(26px,8cqw,48px)}
+        .pip-cover:not([src]){display:none}
+        .pip-note{position:absolute;inset:0;display:grid;place-items:center;color:#80d5dc;font-size:32px}
         .pip-cover-wrap.has-cover .pip-note{display:none}
-        .pip-side{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.8cqh,12px)}
-        .pip-brand{font-size:10px;letter-spacing:.16em;color:#80d5dc;font-weight:700}
-        .pip-title,.pip-artist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .pip-title{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(14px,3.8cqw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#f7f8ff}
-        .pip-artist{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(12px,2.8cqw,14px);font-weight:400;line-height:1.4;letter-spacing:0;color:rgba(235,238,248,.68)}
-        .pip-controls{display:flex;align-items:center;gap:clamp(5px,1.5cqw,10px);flex-wrap:wrap}
-        button{width:clamp(30px,8cqw,40px);height:clamp(30px,8cqw,40px);border:0;border-radius:50%;
-          display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:14px}
-        button.play{background:linear-gradient(120deg,#652da6,#5099c5,#43d2d4);color:#fff;width:clamp(36px,9cqw,46px);height:clamp(36px,9cqw,46px)}
-        button.active{color:#ff6685}
-
-        .pip-volume{display:flex;align-items:center;gap:6px;min-width:76px;color:#ddd;font-size:13px}
-        .pip-volume input{width:clamp(64px,18cqw,100px);height:22px;accent-color:#65bfd0;cursor:pointer}
-        .pip-volume input:focus-visible{outline:2px solid #65bfd0;outline-offset:3px;border-radius:8px}
-        .pip-state{font-size:10px;color:#777;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        @container (orientation:portrait){
-          .pip-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;overflow:auto}
-          .pip-cover-wrap{height:min(42cqh,48cqw,220px);width:auto;aspect-ratio:1;justify-self:center}
-          .pip-side{align-items:center;text-align:center;gap:5px}
-          .pip-controls{justify-content:center}
-          .pip-title,.pip-artist{max-width:90cqw}
-          .pip-brand,.pip-state{display:none}
-        }
-        @container (max-height:190px) and (min-width:341px){
-          .pip-shell{grid-template-columns:min(68cqh,34cqw,150px) minmax(0,1fr);padding:8px;gap:9px}
-          .pip-side{gap:5px}.pip-brand,.pip-state{display:none}
-        }
-
-        /* Resize-aware floating player: portrait stacks artwork above controls. */
-        .pip-shell{transition:grid-template-columns .22s ease,grid-template-rows .22s ease,gap .22s ease}
-        @container (orientation:portrait){
-          .pip-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;overflow:hidden}
-          .pip-cover-wrap{width:min(84cqw,52cqh,320px);height:auto;max-height:100%;aspect-ratio:1;justify-self:center;align-self:center}
-          .pip-side{align-items:center;text-align:center;gap:5px}
-          .pip-controls{justify-content:center}
-          .pip-title,.pip-artist{max-width:90cqw}
-          .pip-brand,.pip-state{display:none}
-          .pip-shell:not(:hover):not(:has(:focus-visible)) .pip-cover-wrap{width:min(90cqw,68cqh,380px)}
-        }
-        @container (orientation:landscape){
-          .pip-shell{grid-template-columns:min(78cqh,42cqw,210px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(10px,2.4cqw,18px)}
-          .pip-cover-wrap{width:100%;height:auto;aspect-ratio:1;justify-self:stretch}
-          .pip-side{align-items:flex-start;text-align:left}
-          .pip-controls{justify-content:flex-start}
-          .pip-shell:not(:hover):not(:has(:focus-visible)){grid-template-columns:min(88cqh,58cqw,280px) minmax(0,1fr)}
-        }
-        .pip-shell:not(:hover):not(:has(:focus-visible)) .pip-controls{display:none}
-        .pip-shell:has(:focus-visible) .pip-controls{display:flex}
-        @media(prefers-reduced-motion:reduce){.pip-shell{transition:none}}
+        .pip-side{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+        .pip-brand{font-size:10px;letter-spacing:.14em;color:#9ce1e6;font-weight:700}
+        .pip-title,.pip-artist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+        .pip-title{font-size:18px;font-weight:700;line-height:1.2}
+        .pip-artist{font-size:13px;color:#d0d4df}
+        .pip-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+        button{width:32px;height:32px;flex:0 0 32px;border:0;border-radius:50%;display:grid;place-items:center;
+          background:rgba(255,255,255,.13);color:#fff;cursor:pointer;font-size:14px}
+        button:hover{background:rgba(255,255,255,.24)}
+        button:focus-visible,input:focus-visible{outline:2px solid #80d5dc;outline-offset:2px}
+        button.play{background:linear-gradient(120deg,#652da6,#5099c5,#43d2d4);width:38px;height:38px;flex-basis:38px}
+        button.active{color:#ff829a}button:disabled{opacity:.45;cursor:default}
+        .pip-volume{display:flex;align-items:center;gap:4px;color:#ddd;font-size:12px}
+        .pip-volume input{width:65px;min-width:0;height:20px;accent-color:#65bfd0;cursor:pointer}
+        .pip-state{font-size:10px;color:#c0c5d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        @media(max-width:390px){.pip-shell{grid-template-columns:min(29vw,65vh,110px) minmax(0,1fr);gap:8px;padding:8px}
+          .pip-brand,.pip-state{display:none}.pip-side{gap:4px}.pip-title{font-size:15px}.pip-artist{font-size:12px}
+          .pip-controls{gap:3px}button{width:28px;height:28px;flex-basis:28px}button.play{width:32px;height:32px;flex-basis:32px}}
+        @media(max-height:170px){.pip-shell{padding:6px;gap:7px;grid-template-columns:min(24vw,65vh,100px) minmax(0,1fr)}
+          .pip-brand,.pip-state{display:none}.pip-side{gap:3px}.pip-title{font-size:14px}.pip-artist{font-size:11px}}
+        @media(max-aspect-ratio:1/1) and (min-height:220px){.pip-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+          .pip-cover-wrap{width:min(75vw,36vh,200px);justify-self:center;align-self:center}
+          .pip-side{align-items:center;text-align:center}.pip-controls{justify-content:center}.pip-brand,.pip-state{display:none}}
+        @media(max-width:240px){.pip-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center}
+          .pip-cover-wrap{display:none}.pip-side{align-items:center;text-align:center}.pip-controls{justify-content:center}}
       `;
       pip.document.head.appendChild(style);
       pip.document.body.innerHTML = '<main class="pip-shell" id="pipShell"><div class="pip-cover-wrap" id="pipCoverWrap"><img class="pip-cover" id="pipCover" alt="Album cover"><span class="pip-note" aria-hidden="true">♫</span></div><section class="pip-side"><div class="pip-brand">YELO PLAYER</div><div class="pip-title" id="pipTitle">Nothing playing</div><div class="pip-artist" id="pipArtist">Choose a song in YELO</div><div class="pip-controls"><button id="pipPrev" title="Previous track" aria-label="Previous track">|◀</button><button id="pipPlay" class="play" title="Play or pause" aria-label="Play or pause">▶</button><button id="pipNext" title="Next track" aria-label="Next track">▶|</button><button id="pipLike" title="Favorite" aria-label="Favorite">♡</button><label class="pip-volume" title="Track volume"><span aria-hidden="true">♪</span><input id="pipVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Track volume"></label></div><div class="pip-state" id="pipState">Always on top · Drag this window by its title bar</div></section></main>';
