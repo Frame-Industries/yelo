@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const REPO = 'MHMahdavi1391/yelo';
+  const REPO = 'Frame-Industries/yelo';
   const BRANCH = 'main';
   const MUSIC_DIR = 'music';
   const FALLBACK_COVER = 'logo.svg';
@@ -91,7 +91,7 @@
           title, artist,
           // jsDelivr serves FLAC with an audio MIME type; raw GitHub was rejected as an unsupported media source.
           music: /\.flac$/i.test(entry.name)
-            ? 'https://cdn.jsdelivr.net/gh/MHMahdavi1391/yelo@main/' + entry.path.split('/').map(encodeURIComponent).join('/')
+            ? 'https://cdn.jsdelivr.net/gh/Frame-Industries/yelo@main/' + entry.path.split('/').map(encodeURIComponent).join('/')
             : entry.download_url,
           mime: mimeForFile(entry.name),
           cover: null, path: entry.path
